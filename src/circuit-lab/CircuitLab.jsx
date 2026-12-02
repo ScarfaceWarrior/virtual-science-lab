@@ -690,6 +690,9 @@ function CircuitLab() {
               const voltmeterReading = component.type === 'voltmeter' && simulation?.status === 'success'
                 ? simulation.voltmeterReadings?.find(reading => reading.instanceId === component.instanceId)?.voltage
                 : null
+              const branchCurrentReading = ['resistor', 'bulb'].includes(component.type) && simulation?.status === 'success'
+                ? simulation.branchCurrentReadings?.find(reading => reading.instanceId === component.instanceId)?.current
+                : null
               return <div key={component.instanceId}
               className={`placed-component ${mode === 'wire' ? 'component-locked' : ''} ${mode === 'place' && selectedId === component.instanceId ? 'selected' : ''} ${componentEnergized ? 'component-energized' : ''} ${componentBulbOn ? 'component-bulb-on' : ''} ${component.type === 'resistor' && componentEnergized ? 'component-resistor-active' : ''} ${component.type === 'ammeter' && componentEnergized ? 'component-ammeter-active' : ''}`}
               style={{ left: component.x, top: component.y }}
@@ -716,6 +719,7 @@ function CircuitLab() {
               </div>
               {ammeterReading !== null && <span className="ammeter-live-readout">{ammeterReading.toFixed(3)} A</span>}
               {voltmeterReading !== null && <span className="voltmeter-live-readout">{voltmeterReading.toFixed(2)} V</span>}
+              {branchCurrentReading !== null && <span className="branch-current-live-readout">{branchCurrentReading.toFixed(3)} A</span>}
               {mode === 'place' && selectedId === component.instanceId && <span className="selection-indicator" />}
             </div>})}
 
@@ -788,6 +792,12 @@ function CircuitLab() {
                 ? <span>Reading: {simulation.voltmeterReadings?.find(reading => reading.instanceId === selectedComponent.instanceId)?.voltage.toFixed(3) ?? '—'} V</span>
                 : <span>Connect the voltmeter across the component (in parallel), then run Simulate. Its two terminals should connect to the two different sides of the component.</span>}
             </div>}
+            {['resistor', 'bulb'].includes(selectedComponent.type) && <div className="electrical-info-note">
+              <strong>Branch current</strong>
+              {simulation?.status === 'success'
+                ? <span>Current through this {selectedComponent.type === 'bulb' ? 'bulb' : 'resistor'}: {simulation.branchCurrentReadings?.find(reading => reading.instanceId === selectedComponent.instanceId)?.current.toFixed(4) ?? '—'} A</span>
+                : <span>Run the simulation to measure the current flowing through this component.</span>}
+            </div>}
 
             <button className="rotate-button" disabled={mode !== 'place'} onClick={rotateComponent}>↻ Rotate 90°</button>
             <button className="remove-button" disabled={mode !== 'place'} onClick={removeComponent}>Remove Component</button>
@@ -821,6 +831,13 @@ function CircuitLab() {
               {simulation.voltmeterReadings?.length > 0 && <div className="simulation-meter-summary voltmeter-meter-summary">
                 <span>Voltmeter reading{simulation.voltmeterReadings.length > 1 ? 's' : ''}</span>
                 <strong>{simulation.voltmeterReadings.map(reading => `${reading.voltage.toFixed(4)} V`).join(' · ')}</strong>
+              </div>}
+              {simulation.branchCurrentReadings?.length > 0 && <div className="branch-current-summary">
+                <strong>Component branch currents</strong>
+                {simulation.branchCurrentReadings.map((reading, index) => {
+                  const component = placedComponents.find(item => item.instanceId === reading.instanceId)
+                  return <div key={reading.instanceId}><span>{component?.name || `Load ${index + 1}`}</span><strong>{reading.current.toFixed(4)} A</strong></div>
+                })}
               </div>}
               <p>{simulation.explanation}</p>
             </div>}

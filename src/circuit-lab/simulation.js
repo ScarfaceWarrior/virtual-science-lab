@@ -41,9 +41,11 @@ function gaussianSolve(matrix, vector) {
 
 export function simulateSeriesCircuit(components, wires) {
   const batteries = components.filter(c => c.type === "battery");
+
   const loads = components.filter(c =>
     ["resistor", "bulb"].includes(c.type)
   );
+
   const switches = components.filter(c => c.type === "switch");
   const ammeters = components.filter(c => c.type === "ammeter");
   const voltmeters = components.filter(c => c.type === "voltmeter");
@@ -194,10 +196,12 @@ export function simulateSeriesCircuit(components, wires) {
 
   const voltageSources = [
     { component: battery, value: voltage },
+
     ...ammeters.map(component => ({
       component,
       value: 0
     })),
+
     ...switches.map(component => ({
       component,
       value: 0
@@ -322,6 +326,30 @@ export function simulateSeriesCircuit(components, wires) {
     unit: "V"
   }));
 
+  // Individual current through each resistor and bulb.
+
+  const branchCurrentReadings = loads.map(item => {
+    const voltageDrop = Math.abs(
+      nodeVoltage(nodeFor(item, "a")) -
+      nodeVoltage(nodeFor(item, "b"))
+    );
+
+    const resistance = Number(
+      item.resistance ?? (item.type === "bulb" ? 10 : 100)
+    );
+
+    return {
+      instanceId: item.instanceId,
+      componentType: item.type,
+      current: rounded(voltageDrop / resistance),
+      voltage: rounded(voltageDrop),
+      resistance: rounded(resistance),
+      unit: "A"
+    };
+  });
+
+  // Calculate equivalent resistance.
+
   const equivalentResistance =
     sourceCurrent > 1e-10
       ? voltage / sourceCurrent
@@ -330,12 +358,17 @@ export function simulateSeriesCircuit(components, wires) {
   return {
     status: "success",
     voltage: Number(voltage.toFixed(3)),
+
     resistance: Number.isFinite(equivalentResistance)
       ? Number(equivalentResistance.toFixed(3))
       : null,
+
     current: rounded(sourceCurrent),
+
     ammeterReadings,
     voltmeterReadings,
+    branchCurrentReadings,
+
     explanation:
       `Circuit solved successfully. Supply current = ${rounded(sourceCurrent)} A.`
   };

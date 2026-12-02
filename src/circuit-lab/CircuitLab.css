@@ -1270,3 +1270,188 @@
   background: #eff6ff;
   color: #1d4ed8;
 }
+
+
+/* INDIVIDUAL RESISTOR / BULB BRANCH CURRENT */
+.branch-current-live-readout {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: -18px;
+  transform: translateX(-50%);
+  padding: 3px 7px;
+  border: 1px solid rgba(124, 58, 237, .22);
+  border-radius: 6px;
+  background: #f5f0ff;
+  color: #6d28d9;
+  box-shadow: 0 2px 7px rgba(109, 40, 217, .10);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.branch-current-summary {
+  display: grid;
+  gap: 6px;
+  padding: 9px;
+  border: 1px solid #e8ddff;
+  border-radius: 9px;
+  background: #faf7ff;
+  color: #55318a;
+  font-size: 10px;
+}
+.branch-current-summary > strong {
+  font-size: 10px;
+  letter-spacing: .02em;
+}
+.branch-current-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.branch-current-summary > div strong {
+  white-space: nowrap;
+}
+
+/* =========================================
+   CIRCUIT BUILDER - LAYOUT REPAIR
+   ========================================= */
+
+/* Prevent elements from expanding the page */
+.circuit-lab,
+.circuit-lab * {
+  box-sizing: border-box;
+}
+
+.circuit-lab {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.circuit-main {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  grid-template-columns:
+    minmax(180px, 230px)
+    minmax(0, 1fr)
+    minmax(220px, 250px);
+}
+
+.component-sidebar,
+.properties-sidebar,
+.circuit-workspace-area {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.component-properties,
+.simulation-results-panel,
+.circuit-validation-panel {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.simulation-values > div {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.simulation-values > div strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.branch-current-summary > div {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.branch-current-summary > div strong {
+  overflow-wrap: anywhere;
+}
+
+.electrical-input-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .circuit-main {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .properties-sidebar {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .circuit-toolbar {
+    width: 100%;
+    min-width: 0;
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .circuit-brand strong {
+    font-size: 15px;
+  }
+
+  .toolbar-actions {
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .toolbar-actions button {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .circuit-main {
+    grid-template-columns: 105px minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .component-sidebar {
+    padding: 10px 6px;
+    min-width: 0;
+  }
+
+  .component-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .circuit-workspace-area {
+    padding: 8px;
+    min-width: 0;
+  }
+
+  .workspace-header {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .workspace-header-status {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .mode-switch {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .workspace-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
