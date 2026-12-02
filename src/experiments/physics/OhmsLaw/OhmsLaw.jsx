@@ -15,8 +15,64 @@ function OhmsLaw() {
   const [voltage, setVoltage] = useState(6)
   const [resistance, setResistance] = useState(30)
 
+  // Quiz state
+  const [answers, setAnswers] = useState({})
+  const [quizSubmitted, setQuizSubmitted] = useState(false)
+
   // Calculate current automatically
   const current = calculateCurrent(voltage, resistance)
+
+  const quizQuestions = [
+  {
+    question: "What does Ohm's Law describe?",
+    options: [
+      "Relationship between voltage, current and resistance",
+      "Relationship between mass and force",
+      "Relationship between power and energy",
+      "Relationship between speed and distance"
+    ],
+    answer: 0
+  },
+  {
+    question: "What is the SI unit of electrical resistance?",
+    options: ["Volt", "Ampere", "Ohm", "Watt"],
+    answer: 2
+  },
+  {
+    question: "Which formula represents Ohm's Law?",
+    options: ["V = I × R", "V = I + R", "I = V × R", "R = V × I"],
+    answer: 0
+  },
+  {
+    question: "What happens to current when voltage increases and resistance stays constant?",
+    options: [
+      "Current decreases",
+      "Current increases",
+      "Current becomes zero",
+      "Current remains unchanged"
+    ],
+    answer: 1
+  },
+  {
+    question: "How should a voltmeter be connected?",
+    options: [
+      "In series",
+      "In parallel",
+      "Without wires",
+      "Directly to the battery only"
+    ],
+    answer: 1
+  }
+]
+
+const quizScore = quizQuestions.filter(
+  (question, index) => answers[index] === question.answer
+).length
+
+function resetQuiz() {
+  setAnswers({})
+  setQuizSubmitted(false)
+}
 
   const stages = [
     'Introduction',
@@ -369,44 +425,107 @@ function OhmsLaw() {
 
         {/* Stage 3: Guided Experiment */}
 
-        {stage === 2 && (
+{/* Stage 3: Guided Experiment */}
 
-          <section className="ohms-content">
+{stage === 2 && (
 
-            <div className="equipment-heading">
+  <section className="ohms-content">
 
-              <span className="content-eyebrow">
-                STEP-BY-STEP LEARNING
-              </span>
+    <div className="equipment-heading">
+      <span className="content-eyebrow">
+        STEP-BY-STEP LEARNING
+      </span>
 
-              <h2>Let's build a circuit.</h2>
+      <h2>Perform the experiment.</h2>
 
-              <p>
-                Follow the instructions and observe how
-                voltage and resistance affect current.
-              </p>
+      <p>
+        Follow each step carefully to understand
+        how Ohm's Law works in an electrical circuit.
+      </p>
+    </div>
 
-            </div>
+    <div className="guided-step-container">
 
-            <div className="guided-instructions">
+      <div className="guided-step-progress">
+        <span>EXPERIMENT PROGRESS</span>
+        <strong>5 STEPS</strong>
+      </div>
 
-              <h3>Experiment procedure</h3>
+      <div className="guided-steps">
 
-              <ol>
-                <li>Connect the battery to the circuit.</li>
-                <li>Connect the resistor in series.</li>
-                <li>Connect the ammeter in series to measure current.</li>
-                <li>Connect the voltmeter in parallel across the resistor.</li>
-                <li>Adjust the voltage and resistance to observe the readings.</li>
-              </ol>
+        <div className="guided-step">
+          <span className="guided-step-number">01</span>
+          <div>
+            <h3>Set up the circuit</h3>
+            <p>
+              Identify the battery, resistor, ammeter,
+              voltmeter and connecting wires.
+            </p>
+          </div>
+        </div>
 
-            </div>
+        <div className="guided-step">
+          <span className="guided-step-number">02</span>
+          <div>
+            <h3>Apply voltage</h3>
+            <p>
+              The battery supplies electrical energy
+              and creates a potential difference.
+            </p>
+          </div>
+        </div>
 
+        <div className="guided-step">
+          <span className="guided-step-number">03</span>
+          <div>
+            <h3>Measure current</h3>
+            <p>
+              Connect the ammeter in series to measure
+              the current flowing through the circuit.
+            </p>
+          </div>
+        </div>
 
+        <div className="guided-step">
+          <span className="guided-step-number">04</span>
+          <div>
+            <h3>Measure voltage</h3>
+            <p>
+              Connect the voltmeter in parallel across
+              the resistor to measure potential difference.
+            </p>
+          </div>
+        </div>
 
-          </section>
+        <div className="guided-step">
+          <span className="guided-step-number">05</span>
+          <div>
+            <h3>Record observations</h3>
+            <p>
+              Note the voltage, resistance and current
+              to understand their relationship.
+            </p>
+          </div>
+        </div>
 
-        )}
+      </div>
+
+    </div>
+
+    <div className="guided-observation">
+      <span>💡</span>
+      <div>
+        <h3>Remember</h3>
+        <p>
+          An ammeter is connected in series,
+          while a voltmeter is connected in parallel.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+)}
 
 
         {/* Stage 4: Free Experimentation */}
@@ -440,22 +559,227 @@ function OhmsLaw() {
 
         {/* Stage 5: Results & Quiz */}
 
-        {stage === 4 && (
+{/* Stage 5: Results & Quiz */}
 
-          <section className="stage-placeholder">
+{stage === 4 && (
 
-            <span>🏆</span>
+  <section className="ohms-content results-section">
 
-            <h2>Results & Quiz</h2>
+    <div className="equipment-heading">
 
-            <p>
-              Review your observations and test your knowledge.
-              We'll build this section next.
-            </p>
+      <span className="content-eyebrow">
+        EXPERIMENT COMPLETE
+      </span>
 
-          </section>
+      <h2>Let's review your results.</h2>
 
-        )}
+      <p>
+        Review your experimental readings and test
+        your understanding of Ohm's Law.
+      </p>
+
+    </div>
+
+
+    {/* Results */}
+
+    <div className="results-card">
+
+      <div className="results-card-heading">
+        <div>
+          <span className="content-eyebrow">
+            YOUR EXPERIMENT
+          </span>
+          <h3>Observation Table</h3>
+        </div>
+
+        <span className="results-badge">
+          ✓ Calculated
+        </span>
+      </div>
+
+      <div className="observation-table-wrapper">
+
+        <table className="observation-table">
+
+          <thead>
+            <tr>
+              <th>Voltage (V)</th>
+              <th>Resistance (Ω)</th>
+              <th>Current (A)</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>{voltage} V</td>
+              <td>{resistance} Ω</td>
+              <td>{current.toFixed(3)} A</td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <div className="calculation-box">
+
+        <span>CALCULATION</span>
+
+        <h3>I = V / R</h3>
+
+        <p>
+          I = {voltage} / {resistance}
+        </p>
+
+        <strong>
+          I = {current.toFixed(3)} A
+        </strong>
+
+      </div>
+
+      <div className="results-conclusion">
+
+        <span>💡</span>
+
+        <p>
+          The calculated current is {current.toFixed(3)} A.
+          This demonstrates the relationship between
+          voltage, resistance and current described by
+          Ohm's Law.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    {/* Quiz */}
+
+    <div className="quiz-card">
+
+      <div className="quiz-heading">
+
+        <span className="content-eyebrow">
+          TEST YOUR KNOWLEDGE
+        </span>
+
+        <h3>Ohm's Law Quiz</h3>
+
+        <p>
+          Answer all five questions to complete the experiment.
+        </p>
+
+      </div>
+
+
+      {quizQuestions.map((question, index) => (
+
+        <div className="quiz-question" key={index}>
+
+          <h4>
+            {index + 1}. {question.question}
+          </h4>
+
+          <div className="quiz-options">
+
+            {question.options.map((option, optionIndex) => {
+
+              const isSelected = answers[index] === optionIndex
+              const isCorrect = question.answer === optionIndex
+
+              let optionClass = ""
+
+              if (quizSubmitted && isCorrect) {
+                optionClass = "correct"
+              } else if (quizSubmitted && isSelected && !isCorrect) {
+                optionClass = "incorrect"
+              } else if (isSelected) {
+                optionClass = "selected"
+              }
+
+              return (
+
+                <button
+                  type="button"
+                  key={optionIndex}
+                  className={`quiz-option ${optionClass}`}
+                  disabled={quizSubmitted}
+                  onClick={() =>
+                    setAnswers(previous => ({
+                      ...previous,
+                      [index]: optionIndex
+                    }))
+                  }
+                >
+
+                  <span className="quiz-option-letter">
+                    {String.fromCharCode(65 + optionIndex)}
+                  </span>
+
+                  {option}
+
+                </button>
+
+              )
+
+            })}
+
+          </div>
+
+        </div>
+
+      ))}
+
+
+      {!quizSubmitted ? (
+
+        <button
+          className="ohms-primary-button quiz-submit"
+          disabled={Object.keys(answers).length !== quizQuestions.length}
+          onClick={() => setQuizSubmitted(true)}
+        >
+          Submit Answers →
+        </button>
+
+      ) : (
+
+        <div className="quiz-result">
+
+          <span className="quiz-trophy">🏆</span>
+
+          <h3>
+            {quizScore >= 4
+              ? "Excellent work!"
+              : quizScore >= 3
+              ? "Good effort!"
+              : "Keep practising!"}
+          </h3>
+
+          <div className="quiz-score">
+            {quizScore} / {quizQuestions.length}
+          </div>
+
+          <p>
+            You scored {quizScore * 20}% in the Ohm's Law quiz.
+          </p>
+
+          <button
+            className="ohms-primary-button"
+            onClick={resetQuiz}
+          >
+            ↻ Try Again
+          </button>
+
+        </div>
+
+      )}
+
+    </div>
+
+  </section>
+
+)}
 
 
         {/* Bottom Navigation */}
