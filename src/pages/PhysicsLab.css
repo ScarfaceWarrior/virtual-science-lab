@@ -1,0 +1,633 @@
+/* MAIN PAGE */
+
+.physics-lab-page {
+  min-height: 100vh;
+  background: #fffdf8;
+  color: #29243a;
+  font-family: Arial, sans-serif;
+}
+
+
+/* NAVIGATION */
+
+.physics-nav {
+  height: 80px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #f2edf3;
+}
+
+.physics-breadcrumb {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+  color: #a29aaa;
+}
+
+.physics-breadcrumb span {
+  color: #ff9d60;
+  padding: 0 8px;
+}
+
+.physics-home-button {
+  background: #fff0e3;
+  color: #e68a4e;
+  border: none;
+  padding: 12px 19px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.25s;
+}
+
+.physics-home-button:hover {
+  background: #ff9d60;
+  color: white;
+}
+
+
+/* MAIN CONTENT */
+
+.physics-main {
+  max-width: 1450px;
+  margin: auto;
+  padding: 45px 8%;
+}
+
+
+/* HERO */
+
+.physics-hero {
+  min-height: 300px;
+  padding: 45px 55px;
+  border-radius: 25px;
+  background: linear-gradient(
+    115deg,
+    #fff0df,
+    #ffe0bd,
+    #ffd3a3
+  );
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+
+.physics-hero-content {
+  max-width: 570px;
+  z-index: 2;
+}
+
+.physics-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffffa8;
+  color: #df864b;
+  padding: 9px 15px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.physics-label span {
+  font-size: 16px;
+}
+
+.physics-hero h1 {
+  font-size: clamp(35px, 4vw, 49px);
+  line-height: 1.15;
+  letter-spacing: -1.8px;
+  margin: 20px 0 13px;
+}
+
+.physics-hero h1 span {
+  display: block;
+  color: #e9874b;
+}
+
+.physics-hero-content > p {
+  color: #98775f;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 480px;
+}
+
+
+/* HERO STATS */
+
+.physics-stats {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 27px;
+}
+
+.physics-stats div:not(.stat-divider) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.physics-stats strong {
+  font-size: 22px;
+  color: #d9793e;
+}
+
+.physics-stats span {
+  font-size: 10px;
+  color: #a57e60;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 32px;
+  background: #eab88f;
+}
+
+
+/* HERO ART */
+
+.physics-hero-art {
+  width: 280px;
+  height: 250px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.hero-art-circle {
+  width: 175px;
+  height: 175px;
+  background: #fff9ed;
+  border-radius: 50%;
+  box-shadow: 0 15px 40px #bc773d25;
+}
+
+.hero-art-orbit {
+  position: absolute;
+  width: 235px;
+  height: 235px;
+  border: 2px dashed #ffffffa8;
+  border-radius: 50%;
+  animation: orbitSpin 30s linear infinite;
+}
+
+.hero-atom {
+  position: absolute;
+  font-size: 100px;
+  animation: subjectFloat 4s ease-in-out infinite;
+}
+
+.hero-art-symbol {
+  position: absolute;
+  color: white;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.symbol-one {
+  top: 20px;
+  left: 30px;
+}
+
+.symbol-two {
+  right: 25px;
+  top: 45px;
+}
+
+.symbol-three {
+  bottom: 15px;
+  right: 40px;
+}
+
+.hero-art-note {
+  position: absolute;
+  bottom: -5px;
+  background: white;
+  padding: 12px 17px;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px #b77b4930;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+
+/* EXPERIMENT SECTION */
+
+.experiments-section {
+  margin-top: 65px;
+}
+
+.experiment-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 30px;
+}
+
+.section-eyebrow {
+  color: #e58b51;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+
+.experiment-heading h2 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 10px 0;
+}
+
+.experiment-heading p {
+  color: #938a98;
+  font-size: 13px;
+}
+
+.experiment-count {
+  font-size: 25px;
+  font-weight: 800;
+  color: #e58b51;
+  text-align: right;
+}
+
+.experiment-count span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #aaa1ad;
+  margin-top: 5px;
+}
+
+
+/* GRID */
+
+.experiment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 23px;
+}
+
+
+/* CARDS */
+
+.experiment-card {
+  background: white;
+  border: 1px solid #f0eaf0;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.experiment-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 17px 35px #4b315b12;
+}
+
+.experiment-card-top {
+  padding: 19px 20px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.experiment-number {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #a29aaa;
+}
+
+.experiment-status {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 7px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.status-ready {
+  color: #319b69;
+  background: #e5f8eb;
+}
+
+.status-soon {
+  color: #a29aaa;
+  background: #f2eff4;
+}
+
+
+/* ILLUSTRATIONS */
+
+.experiment-illustration {
+  height: 135px;
+  margin: 15px 17px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.experiment-icon {
+  font-size: 62px;
+  z-index: 2;
+  animation: subjectFloat 4s ease-in-out infinite;
+}
+
+.illustration-decoration {
+  position: absolute;
+  color: #ffffffc9;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.decoration-one {
+  top: 20px;
+  left: 35px;
+}
+
+.decoration-two {
+  bottom: 18px;
+  right: 38px;
+}
+
+
+/* INDIVIDUAL CARD THEMES */
+
+.ohm .experiment-illustration {
+  background: linear-gradient(135deg, #ffe8c9, #ffbd80);
+}
+
+.reflection .experiment-illustration {
+  background: linear-gradient(135deg, #e3e4ff, #b9b8f5);
+}
+
+.refraction .experiment-illustration {
+  background: linear-gradient(135deg, #d9efff, #9fd1ef);
+}
+
+.pendulum .experiment-illustration {
+  background: linear-gradient(135deg, #e9e0ff, #c9b5f5);
+}
+
+.lenses .experiment-illustration {
+  background: linear-gradient(135deg, #ffe1ed, #f5b8d0);
+}
+
+.circuits .experiment-illustration {
+  background: linear-gradient(135deg, #d8f4e4, #a7dfbf);
+}
+
+
+/* CARD DETAILS */
+
+.experiment-details {
+  padding: 10px 21px 23px;
+}
+
+.experiment-topic {
+  color: #b0a6b3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.experiment-details h3 {
+  font-size: 20px;
+  margin: 10px 0;
+}
+
+.experiment-details p {
+  font-size: 12px;
+  color: #928a98;
+  line-height: 1.7;
+  min-height: 61px;
+}
+
+.experiment-meta {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 17px;
+  padding: 13px 0;
+  border-top: 1px solid #f2edf2;
+  border-bottom: 1px solid #f2edf2;
+}
+
+.experiment-meta span {
+  font-size: 10px;
+  color: #8d8492;
+}
+
+
+/* BUTTONS */
+
+.experiment-button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 13px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: none;
+  border-radius: 10px;
+  background: #ff9d60;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.experiment-button:hover:not(:disabled) {
+  background: #eb8143;
+  transform: translateY(-2px);
+}
+
+.experiment-button span {
+  font-size: 18px;
+}
+
+.experiment-button:disabled {
+  background: #f1eef2;
+  color: #aaa2ad;
+  cursor: not-allowed;
+}
+
+
+/* BOTTOM MESSAGE */
+
+.physics-bottom {
+  margin-top: 55px;
+  padding: 23px 28px;
+  background: #fff4e9;
+  border: 1px solid #f9e7d6;
+  border-radius: 17px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.physics-bottom-icon {
+  font-size: 32px;
+}
+
+.physics-bottom h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.physics-bottom p {
+  font-size: 12px;
+  color: #a18b78;
+}
+
+.physics-bottom-sparkle {
+  margin-left: auto;
+  color: #ffae53;
+  font-size: 25px;
+}
+
+
+/* FOOTER */
+
+.physics-footer {
+  margin-top: 45px;
+  padding: 22px 0;
+  border-top: 1px solid #f0eaf0;
+  display: flex;
+  justify-content: space-between;
+  color: #aaa1ad;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes subjectFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+
+  .experiment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .physics-hero-art {
+    transform: scale(0.85);
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .physics-nav {
+    padding: 0 5%;
+  }
+
+  .physics-breadcrumb {
+    display: none;
+  }
+
+  .physics-main {
+    padding: 30px 5%;
+  }
+
+  .physics-hero {
+    padding: 35px 25px;
+  }
+
+  .physics-hero-art {
+    display: none;
+  }
+
+  .experiment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experiment-heading {
+    align-items: start;
+  }
+
+  .experiment-count {
+    display: none;
+  }
+
+  .physics-footer {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .physics-lab-page *,
+  .physics-lab-page *::before,
+  .physics-lab-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}
+
+.physics-hero-actions {
+  margin-top: 28px;
+}
+
+.circuit-lab-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 12px;
+  background: #6c4ce8;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.circuit-lab-launch:hover {
+  background: #5636cf;
+  transform: translateY(-2px);
+}
+
+.circuit-lab-launch span {
+  font-size: 18px;
+}

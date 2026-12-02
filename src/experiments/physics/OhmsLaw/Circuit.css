@@ -1,0 +1,210 @@
+.circuit-container {
+  background: white;
+  border: 1px solid #eee8ef;
+  border-radius: 18px;
+  padding: 22px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.circuit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.circuit-header h3 {
+  font-size: 17px;
+  color: #29243a;
+}
+
+.circuit-live {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  font-weight: 800;
+  color: #319b69;
+  letter-spacing: 1px;
+}
+
+.circuit-live span {
+  width: 8px;
+  height: 8px;
+  background: #46bd7b;
+  border-radius: 50%;
+  animation: circuitPulse 1.5s infinite;
+}
+
+
+/* SVG */
+
+.circuit-diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.circuit-wire {
+  fill: none;
+  stroke: #777080;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.current-flow {
+  fill: none;
+  stroke: #ff9d60;
+  stroke-width: 3;
+  stroke-dasharray: 9 14;
+  stroke-linecap: round;
+  animation: currentMove 1.5s linear infinite;
+}
+
+
+/* Battery */
+
+.battery-long {
+  stroke: #ff9d60;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.battery-short {
+  stroke: #ff9d60;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.circuit-symbol-label {
+  fill: #e58b51;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+
+/* Meters */
+
+.ammeter-circle {
+  fill: #e5f8eb;
+  stroke: #46ad7a;
+  stroke-width: 4;
+}
+
+.voltmeter-circle {
+  fill: #e7efff;
+  stroke: #7898db;
+  stroke-width: 4;
+}
+
+.meter-letter {
+  fill: #319b69;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.voltmeter-circle + text {
+  fill: #5879bd;
+}
+
+
+/* Resistor */
+
+.resistor-body {
+  fill: #ffbd80;
+  stroke: #e9874b;
+  stroke-width: 3;
+}
+
+.resistor-zigzag {
+  fill: none;
+  stroke: #a45b2e;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+
+/* Labels */
+
+.circuit-label {
+  fill: #887d8d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.circuit-value {
+  fill: #e58b51;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.current-direction {
+  fill: #ff9d60;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+
+/* Footer */
+
+.circuit-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff4e9;
+  padding: 13px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.circuit-footer span {
+  font-size: 18px;
+}
+
+.circuit-footer p {
+  font-size: 11px;
+  color: #98775f;
+  line-height: 1.7;
+  margin: 0;
+}
+
+
+/* Animations */
+
+@keyframes currentMove {
+
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -46;
+  }
+
+}
+
+@keyframes circuitPulse {
+
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(1.3);
+  }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .circuit-container * {
+    animation: none !important;
+  }
+
+}

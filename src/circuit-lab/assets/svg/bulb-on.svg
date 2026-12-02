@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Light bulb, on">
+  <!-- glow halo -->
+  <circle cx="60" cy="60" r="44" fill="#FFC93C" fill-opacity="0.12"/>
+  <circle cx="60" cy="60" r="35" fill="#FFC93C" fill-opacity="0.2"/>
+  <!-- rays (vertical and diagonal only, clear of the leads) -->
+  <path d="M81.9 38.1L87.6 32.4M60 29V21M38.1 38.1L32.4 32.4M38.1 81.9L32.4 87.6M60 91V99M81.9 81.9L87.6 87.6" stroke="#F2A516" stroke-width="2.5"/>
+  <!-- leads -->
+  <path d="M25 60H46M74 60H95" stroke="#1F2D3D" stroke-width="3"/>
+  <!-- glass -->
+  <circle cx="60" cy="60" r="26" fill="#FFE27A" stroke="#1F2D3D" stroke-width="3"/>
+  <path d="M45.9 45.9A20 20 0 0 1 54.8 40.7" stroke="#FFFFFF" stroke-width="3"/>
+  <!-- glowing filament -->
+  <path d="M46 60C46 43 74 43 74 60" stroke="#C26A00" stroke-width="3"/>
+  <circle cx="46" cy="60" r="2.5" fill="#1F2D3D"/>
+  <circle cx="74" cy="60" r="2.5" fill="#1F2D3D"/>
+  <!-- terminals -->
+  <g data-vl-terminals="">
+    <circle data-vl-terminal="a" cx="20" cy="60" r="5" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="2.5"/>
+    <circle data-vl-terminal="b" cx="100" cy="60" r="5" fill="#FFFFFF" stroke="#1F2D3D" stroke-width="2.5"/>
+  </g>
+</svg>

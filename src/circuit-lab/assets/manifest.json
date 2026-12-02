@@ -1,0 +1,236 @@
+{
+  "name": "VirtualLab circuit components",
+  "version": "1.0.0",
+  "tile": {
+    "width": 120,
+    "height": 120,
+    "viewBox": "0 0 120 120",
+    "gridUnit": 20,
+    "gridCells": [6, 6],
+    "note": "Square tile so 90-degree rotation never changes the bounding box. All terminals sit on grid intersections."
+  },
+  "rotation": {
+    "stepDegrees": 90,
+    "allowed": [0, 90, 180, 270],
+    "direction": "clockwise (SVG, y down)",
+    "origin": [60, 60],
+    "cssTransformOrigin": "50% 50%",
+    "svgTransform": "rotate(<deg> 60 60)",
+    "formula": "for terminal (x, y): dx = x - 60, dy = y - 60; rotate 90 clockwise: (dx, dy) -> (-dy, dx); result = (60 + dx', 60 + dy')",
+    "scaling": "Terminal position at scale s = terminal * s (relative to the tile's top-left). All coordinates are in tile units, so they scale linearly."
+  },
+  "terminalDefaults": {
+    "visualRadius": 5,
+    "recommendedHitRadius": 10,
+    "markerSelector": "[data-vl-terminal]"
+  },
+  "palette": {
+    "ink": "#1F2D3D",
+    "body": "#F4F7FA",
+    "secondary": "#8FA3B8",
+    "positive": "#D8343B",
+    "negative": "#2F6FDB",
+    "glow": "#FFC93C",
+    "filament": "#C26A00"
+  },
+  "components": [
+    {
+      "id": "battery",
+      "label": "Battery",
+      "file": "svg/battery.svg",
+      "category": "source",
+      "centre": [60, 60],
+      "bodyBounds": { "x": 30, "y": 34, "width": 60, "height": 52 },
+      "terminals": [
+        {
+          "id": "a",
+          "role": "negative",
+          "polarity": "negative",
+          "position": [20, 60],
+          "grid": [1, 3],
+          "exitDirection": [-1, 0],
+          "rotated": { "0": [20, 60], "90": [60, 20], "180": [100, 60], "270": [60, 100] }
+        },
+        {
+          "id": "b",
+          "role": "positive",
+          "polarity": "positive",
+          "position": [100, 60],
+          "grid": [5, 3],
+          "exitDirection": [1, 0],
+          "rotated": { "0": [100, 60], "90": [60, 100], "180": [20, 60], "270": [60, 20] }
+        }
+      ],
+      "states": null,
+      "rotation": { "supported": true, "step": 90, "origin": [60, 60], "keepGlyphUpright": false },
+      "notes": "Left pad is blue (negative, short thick plate); right pad is red (positive, long thin plate)."
+    },
+    {
+      "id": "resistor",
+      "label": "Resistor",
+      "file": "svg/resistor.svg",
+      "category": "passive",
+      "centre": [60, 60],
+      "bodyBounds": { "x": 30, "y": 38, "width": 60, "height": 44 },
+      "terminals": [
+        {
+          "id": "a",
+          "polarity": null,
+          "position": [20, 60],
+          "grid": [1, 3],
+          "exitDirection": [-1, 0],
+          "rotated": { "0": [20, 60], "90": [60, 20], "180": [100, 60], "270": [60, 100] }
+        },
+        {
+          "id": "b",
+          "polarity": null,
+          "position": [100, 60],
+          "grid": [5, 3],
+          "exitDirection": [1, 0],
+          "rotated": { "0": [100, 60], "90": [60, 100], "180": [20, 60], "270": [60, 20] }
+        }
+      ],
+      "states": null,
+      "rotation": { "supported": true, "step": 90, "origin": [60, 60], "keepGlyphUpright": false },
+      "notes": "Symmetric; terminals are interchangeable."
+    },
+    {
+      "id": "ammeter",
+      "label": "Ammeter",
+      "file": "svg/ammeter.svg",
+      "category": "instrument",
+      "centre": [60, 60],
+      "bodyBounds": { "x": 34, "y": 34, "width": 52, "height": 52 },
+      "terminals": [
+        {
+          "id": "a",
+          "polarity": null,
+          "position": [20, 60],
+          "grid": [1, 3],
+          "exitDirection": [-1, 0],
+          "rotated": { "0": [20, 60], "90": [60, 20], "180": [100, 60], "270": [60, 100] }
+        },
+        {
+          "id": "b",
+          "polarity": null,
+          "position": [100, 60],
+          "grid": [5, 3],
+          "exitDirection": [1, 0],
+          "rotated": { "0": [100, 60], "90": [60, 100], "180": [20, 60], "270": [60, 20] }
+        }
+      ],
+      "states": null,
+      "rotation": {
+        "supported": true,
+        "step": 90,
+        "origin": [60, 60],
+        "keepGlyphUpright": true,
+        "glyphSelector": "[data-vl-glyph]",
+        "glyphCounterRotation": "rotate(-<deg> 60 60) on the glyph group keeps the letter upright"
+      },
+      "notes": "Letter A is centred on the component centre so counter-rotation stays in place."
+    },
+    {
+      "id": "voltmeter",
+      "label": "Voltmeter",
+      "file": "svg/voltmeter.svg",
+      "category": "instrument",
+      "centre": [60, 60],
+      "bodyBounds": { "x": 34, "y": 34, "width": 52, "height": 52 },
+      "terminals": [
+        {
+          "id": "a",
+          "polarity": null,
+          "position": [20, 60],
+          "grid": [1, 3],
+          "exitDirection": [-1, 0],
+          "rotated": { "0": [20, 60], "90": [60, 20], "180": [100, 60], "270": [60, 100] }
+        },
+        {
+          "id": "b",
+          "polarity": null,
+          "position": [100, 60],
+          "grid": [5, 3],
+          "exitDirection": [1, 0],
+          "rotated": { "0": [100, 60], "90": [60, 100], "180": [20, 60], "270": [60, 20] }
+        }
+      ],
+      "states": null,
+      "rotation": {
+        "supported": true,
+        "step": 90,
+        "origin": [60, 60],
+        "keepGlyphUpright": true,
+        "glyphSelector": "[data-vl-glyph]",
+        "glyphCounterRotation": "rotate(-<deg> 60 60) on the glyph group keeps the letter upright"
+      },
+      "notes": "Letter V is centred on the component centre so counter-rotation stays in place."
+    },
+    {
+      "id": "switch",
+      "label": "Switch",
+      "category": "control",
+      "file": "svg/switch-closed.svg",
+      "centre": [60, 60],
+      "bodyBounds": { "x": 30, "y": 40, "width": 60, "height": 34 },
+      "terminals": [
+        {
+          "id": "a",
+          "polarity": null,
+          "position": [20, 60],
+          "grid": [1, 3],
+          "exitDirection": [-1, 0],
+          "rotated": { "0": [20, 60], "90": [60, 20], "180": [100, 60], "270": [60, 100] }
+        },
+        {
+          "id": "b",
+          "polarity": null,
+          "position": [100, 60],
+          "grid": [5, 3],
+          "exitDirection": [1, 0],
+          "rotated": { "0": [100, 60], "90": [60, 100], "180": [20, 60], "270": [60, 20] }
+        }
+      ],
+      "defaultState": "open",
+      "states": {
+        "open": { "file": "svg/switch-open.svg", "conducts": false },
+        "closed": { "file": "svg/switch-closed.svg", "conducts": true }
+      },
+      "rotation": { "supported": true, "step": 90, "origin": [60, 60], "keepGlyphUpright": false },
+      "notes": "Both states share identical terminals, centre and bounds; swap the file only. The blade lifts toward the top of the tile at 0 degrees."
+    },
+    {
+      "id": "bulb",
+      "label": "Light bulb",
+      "category": "load",
+      "file": "svg/bulb-off.svg",
+      "centre": [60, 60],
+      "bodyBounds": { "x": 34, "y": 34, "width": 52, "height": 52 },
+      "terminals": [
+        {
+          "id": "a",
+          "polarity": null,
+          "position": [20, 60],
+          "grid": [1, 3],
+          "exitDirection": [-1, 0],
+          "rotated": { "0": [20, 60], "90": [60, 20], "180": [100, 60], "270": [60, 100] }
+        },
+        {
+          "id": "b",
+          "polarity": null,
+          "position": [100, 60],
+          "grid": [5, 3],
+          "exitDirection": [1, 0],
+          "rotated": { "0": [100, 60], "90": [60, 100], "180": [20, 60], "270": [60, 20] }
+        }
+      ],
+      "defaultState": "off",
+      "states": {
+        "off": { "file": "svg/bulb-off.svg", "illuminated": false },
+        "on": { "file": "svg/bulb-on.svg", "illuminated": true, "glowBounds": { "x": 16, "y": 16, "width": 88, "height": 88 } }
+      },
+      "rotation": { "supported": true, "step": 90, "origin": [60, 60], "keepGlyphUpright": false },
+      "notes": "Symmetric; terminals are interchangeable. The glow halo stays inside the tile so it is never clipped."
+    }
+  ]
+}

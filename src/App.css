@@ -1,0 +1,235 @@
+/* GENERAL */
+
+.logo {
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.logo-highlight {
+  color: #6366f1;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: white;
+}
+
+.nav-tag {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #888;
+}
+
+
+/* BUTTONS */
+
+.primary-button,
+.secondary-button {
+  padding: 15px 23px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.primary-button {
+  background: #6366f1;
+  color: white;
+  border: none;
+}
+
+.secondary-button {
+  background: white;
+  border: 1px solid #ddd;
+  color: #444;
+}
+
+
+/* WELCOME */
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 85px 10%;
+  background: #fafaff;
+  gap: 50px;
+}
+
+.hero-content {
+  max-width: 580px;
+}
+
+.hero-tag {
+  display: inline-block;
+  color: #6366f1;
+  background: #eeeeff;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.15;
+  margin: 25px 0;
+}
+
+.hero h1 span {
+  color: #6366f1;
+}
+
+.hero-content p {
+  color: #777;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.hero-note {
+  margin-top: 30px;
+  color: #888;
+  font-size: 13px;
+}
+
+.hero-visual {
+  width: 400px;
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eeeeff;
+  border-radius: 25px;
+  padding: 25px;
+}
+
+.science-card {
+  background: white;
+  padding: 35px 20px;
+  border-radius: 20px;
+  text-align: center;
+  width: 100%;
+}
+
+.science-illustration {
+  font-size: 80px;
+  margin-bottom: 15px;
+}
+
+.science-card p {
+  color: #888;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.science-decoration {
+  margin-top: 25px;
+  font-size: 27px;
+}
+
+
+/* LAB SELECTION */
+
+.lab-content {
+  text-align: center;
+  padding: 80px 8%;
+  background: #fafaff;
+  min-height: 75vh;
+}
+
+.lab-content h1 {
+  font-size: 38px;
+  margin: 25px 0 12px;
+}
+
+.lab-content > p {
+  color: #888;
+  margin-bottom: 55px;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.lab-card {
+  padding: 35px 25px;
+  border-radius: 18px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.25s;
+}
+
+.lab-card:hover {
+  transform: translateY(-7px);
+}
+
+.lab-icon {
+  font-size: 45px;
+  margin-bottom: 25px;
+}
+
+.lab-card h2 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.lab-card p {
+  color: #666;
+  line-height: 1.7;
+  min-height: 55px;
+}
+
+.lab-card span {
+  display: inline-block;
+  margin-top: 20px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.physics {
+  background: #fff1df;
+}
+
+.chemistry {
+  background: #eafaff;
+  opacity: 0.75;
+  cursor: default;
+}
+
+.biology {
+  background: #edfaef;
+  opacity: 0.75;
+  cursor: default;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 55px 7%;
+  }
+
+  .hero-visual {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-content {
+    padding: 55px 7%;
+  }
+
+}
