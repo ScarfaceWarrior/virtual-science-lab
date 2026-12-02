@@ -1,0 +1,493 @@
+/* =================================
+   FLOATING MENTOR BUTTON
+================================= */
+
+.vlab-floating-button {
+  position: fixed;
+  z-index: 9999;
+
+  width: 62px;
+  height: 62px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: linear-gradient(145deg, #172554, #4338ca);
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+
+  box-shadow: 0 8px 25px rgba(30, 41, 99, 0.3);
+
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+.vlab-floating-button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 30px rgba(30, 41, 99, 0.4);
+}
+
+.vlab-floating-button:active {
+  cursor: grabbing;
+}
+
+
+/* =================================
+   CHAT WINDOW
+================================= */
+
+.vlab-chat-window {
+  position: fixed;
+  z-index: 9998;
+
+  right: 25px;
+  bottom: 100px;
+
+  width: 370px;
+  height: 520px;
+  max-height: calc(100dvh - 130px);
+
+  background: white;
+
+  border: 1px solid #e8e8f0;
+  border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  box-shadow: 0 15px 55px rgba(30, 30, 70, 0.16);
+
+  animation: vlab-chat-appear 0.25s ease;
+}
+
+@keyframes vlab-chat-appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+.vlab-chat-header {
+  padding: 16px 18px;
+
+  background: linear-gradient(120deg, #172554, #3730a3);
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+}
+
+.vlab-chat-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vlab-chat-avatar {
+  width: 42px;
+  height: 42px;
+
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+}
+
+.vlab-chat-brand h3 {
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+
+.vlab-chat-brand span {
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.vlab-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vlab-close-button,
+.vlab-new-chat-button {
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vlab-close-button {
+  font-size: 27px;
+}
+
+.vlab-new-chat-button {
+  width: 32px;
+  height: 32px;
+
+  font-size: 25px;
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.vlab-close-button:hover,
+.vlab-new-chat-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+}
+
+
+/* =================================
+   MESSAGE AREA
+================================= */
+
+.vlab-chat-messages {
+  flex: 1;
+  min-height: 0;
+
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  overflow-y: auto;
+  background: #fafaff;
+}
+
+
+/* =================================
+   WELCOME SCREEN
+================================= */
+
+.vlab-welcome-message {
+  margin: auto 0;
+  text-align: center;
+}
+
+.vlab-welcome-icon {
+  width: 60px;
+  height: 60px;
+
+  margin: 0 auto 15px;
+
+  border-radius: 18px;
+
+  background: #eeeeff;
+  color: #3730a3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vlab-welcome-message h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.vlab-welcome-message p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+
+/* =================================
+   SUGGESTIONS
+================================= */
+
+.vlab-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.vlab-suggestions button {
+  padding: 11px;
+
+  border: 1px solid #e1e1f5;
+  border-radius: 10px;
+
+  background: white;
+  color: #555;
+
+  font-size: 12px;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.vlab-suggestions button:hover {
+  background: #eeeeff;
+  border-color: #6366f1;
+  color: #3730a3;
+}
+
+
+/* =================================
+   CHAT BUBBLES
+================================= */
+
+.vlab-message {
+  max-width: 88%;
+
+  padding: 13px 15px;
+
+  border-radius: 14px;
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+.vlab-user-message {
+  align-self: flex-end;
+
+  background: #3730a3;
+  color: white;
+
+  border-bottom-right-radius: 4px;
+}
+
+.vlab-ai-message {
+  align-self: flex-start;
+
+  background: white;
+  color: #333;
+
+  border: 1px solid #ededf3;
+
+  border-bottom-left-radius: 4px;
+}
+
+.vlab-user-text {
+  white-space: pre-wrap;
+}
+
+
+/* =================================
+   MARKDOWN
+================================= */
+
+.vlab-markdown {
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.vlab-markdown p {
+  margin: 0 0 13px;
+}
+
+.vlab-markdown h1,
+.vlab-markdown h2,
+.vlab-markdown h3 {
+  color: #202c50;
+  line-height: 1.4;
+  margin: 19px 0 10px;
+}
+
+.vlab-markdown h1 {
+  font-size: 19px;
+}
+
+.vlab-markdown h2 {
+  font-size: 16px;
+}
+
+.vlab-markdown h3 {
+  font-size: 14px;
+}
+
+.vlab-markdown strong {
+  color: #3730a3;
+  font-weight: 700;
+}
+
+.vlab-markdown ul,
+.vlab-markdown ol {
+  padding-left: 21px;
+  margin: 10px 0 15px;
+}
+
+.vlab-markdown li {
+  margin-bottom: 7px;
+}
+
+.vlab-markdown blockquote {
+  border-left: 3px solid #6366f1;
+
+  padding: 10px 13px;
+  margin: 13px 0;
+
+  background: #f3f3ff;
+  border-radius: 0 8px 8px 0;
+}
+
+.vlab-markdown hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 16px 0;
+}
+
+.vlab-markdown .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 0;
+}
+
+.vlab-markdown .katex {
+  font-size: 1.05em;
+}
+
+.vlab-markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.vlab-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 12px;
+}
+
+.vlab-markdown th,
+.vlab-markdown td {
+  border: 1px solid #e5e7eb;
+  padding: 7px;
+  text-align: left;
+}
+
+.vlab-markdown th {
+  background: #f3f3ff;
+  color: #3730a3;
+}
+
+
+/* =================================
+   INPUT
+================================= */
+
+.vlab-chat-input {
+  display: flex;
+  gap: 10px;
+
+  padding: 14px;
+
+  background: white;
+  border-top: 1px solid #eee;
+
+  flex-shrink: 0;
+}
+
+.vlab-chat-input input {
+  flex: 1;
+  min-width: 0;
+
+  padding: 12px 14px;
+
+  border: 1px solid #e2e2ed;
+  border-radius: 10px;
+
+  outline: none;
+  font-size: 13px;
+}
+
+.vlab-chat-input input:focus {
+  border-color: #6366f1;
+}
+
+.vlab-chat-input button {
+  width: 43px;
+  height: 43px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #3730a3;
+  color: white;
+
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.vlab-chat-input button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.vlab-chat-footer {
+  padding: 9px;
+
+  text-align: center;
+
+  font-size: 10px;
+  color: #999;
+
+  background: white;
+
+  flex-shrink: 0;
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 500px) {
+
+  .vlab-chat-window {
+    left: 12px;
+    right: 12px;
+    bottom: 85px;
+
+    width: auto;
+    height: 70dvh;
+    max-height: 550px;
+  }
+
+  .vlab-floating-button {
+    width: 56px;
+    height: 56px;
+  }
+
+}
