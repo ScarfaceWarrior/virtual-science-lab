@@ -1,0 +1,193 @@
+.refraction-page {
+  min-height: 100vh;
+  background: #fffdf8;
+  color: #29243a;
+  font-family: Arial, sans-serif;
+}
+.refraction-nav {
+  height: 80px; padding: 0 8%; display: flex; align-items: center;
+  justify-content: space-between; background: white; border-bottom: 1px solid #f2edf3;
+}
+.refraction-breadcrumb { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; color: #a29aaa; }
+.refraction-breadcrumb span { color: #ff9d60; padding: 0 6px; }
+.refraction-back {
+  background: #fff0e3; color: #e68a4e; border: none; padding: 12px 19px;
+  border-radius: 25px; cursor: pointer; font-weight: 700; transition: .25s;
+}
+.refraction-back:hover { background: #ff9d60; color: white; }
+.refraction-main { max-width: 1250px; margin: auto; padding: 45px 6%; }
+.refraction-heading { margin-bottom: 35px; }
+.refraction-eyebrow { color: #e58b51; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; }
+.refraction-heading h1 { font-size: 43px; margin: 14px 0; letter-spacing: -1.5px; }
+.refraction-heading h1 span { color: #ed914f; }
+.refraction-heading p { color: #938a98; font-size: 14px; line-height: 1.7; }
+.refraction-stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 35px; }
+.refraction-stage {
+  background: white; border: 1px solid #eee8ef; border-radius: 12px; padding: 14px 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; transition: .25s;
+}
+.refraction-stage:hover { transform: translateY(-3px); }
+.refraction-stage.active { background: #fff0e3; border-color: #ffb47c; color: #df8548; }
+.refraction-stage.completed { background: #eaf7ed; border-color: #c4e9ce; color: #45a56d; }
+.refraction-stage-number { font-size: 12px; font-weight: 800; }
+.refraction-stage-name { font-size: 10px; font-weight: 700; text-align: center; }
+.refraction-intro-card, .refraction-section {
+  background: white; border: 1px solid #f0eaf0; border-radius: 22px; padding: 35px;
+  box-shadow: 0 10px 30px #4b315b08; animation: refractionAppear .4s ease;
+}
+.refraction-intro-card { display: grid; grid-template-columns: .7fr 1.3fr; padding: 0; overflow: hidden; }
+.refraction-intro-art {
+  min-height: 420px; background: linear-gradient(135deg, #ffe5c9, #ffb878);
+  display: grid; place-items: center; position: relative;
+}
+.refraction-art-icon { font-size: 125px; animation: refractionFloat 4s ease-in-out infinite; }
+.refraction-art-spark { position: absolute; color: white; font-size: 35px; }
+.spark-a { top: 50px; left: 50px; } .spark-b { bottom: 50px; right: 50px; }
+.refraction-intro-text { padding: 38px; }
+.refraction-intro-text h2, .refraction-section-heading h2 { font-size: 28px; margin: 13px 0; }
+.refraction-intro-text p, .refraction-section-heading p { color: #938a98; font-size: 13px; line-height: 1.9; }
+.refraction-intro-text h3 { margin-top: 25px; font-size: 17px; }
+.refraction-formula {
+  margin: 22px 0; padding: 20px; background: #fff4e9; border-radius: 12px;
+  text-align: center; color: #e58b51; font-size: 30px; font-weight: 800;
+}
+.refraction-definitions { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
+.refraction-definitions div { display: flex; flex-direction: column; gap: 5px; }
+.refraction-definitions strong { color: #e58b51; font-size: 17px; }
+.refraction-definitions span { color: #938a98; font-size: 10px; }
+.refraction-primary {
+  display: inline-flex; justify-content: center; align-items: center; background: #ff9d60;
+  color: white; border: none; border-radius: 10px; padding: 15px 22px; margin-top: 25px;
+  font-size: 13px; font-weight: 800; cursor: pointer; transition: .25s;
+}
+.refraction-primary:hover:not(:disabled) { background: #e98144; transform: translateY(-2px); }
+.refraction-primary:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.refraction-secondary {
+  width: 100%; margin-top: 15px; padding: 12px; border: 1px solid #e6e0f0;
+  border-radius: 10px; background: white; color: #7956d8; font-weight: 600; cursor: pointer;
+}
+.refraction-secondary:hover { background: #f8f5ff; }
+.refraction-section-heading { margin-bottom: 25px; }
+.refraction-equipment-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; margin-top: 25px; }
+.refraction-equipment-card {
+  background: white; border: 1px solid #f0eaf0; border-radius: 16px; padding: 23px 18px; transition: .25s;
+}
+.refraction-equipment-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px #4b315b10; }
+.refraction-equipment-card > span { font-size: 35px; }
+.refraction-equipment-card h3 { font-size: 16px; margin: 15px 0 10px; }
+.refraction-equipment-card p { font-size: 12px; color: #938a98; line-height: 1.8; }
+.refraction-note, .refraction-observation {
+  background: #fff4e9; color: #a77d5a; padding: 16px; border-radius: 10px; margin-top: 25px; font-size: 12px;
+}
+.refraction-note p { margin: 7px 0 0; line-height: 1.7; }
+.refraction-guided-steps { display: grid; }
+.refraction-guided-step { display: flex; gap: 20px; padding: 22px 5px; border-bottom: 1px solid #f3eff3; }
+.refraction-guided-step > span {
+  min-width: 43px; height: 43px; display: grid; place-items: center; background: #fff0e3;
+  color: #e58b51; border-radius: 12px; font-weight: 800; font-size: 13px;
+}
+.refraction-guided-step h3 { margin: 2px 0 8px; font-size: 16px; }
+.refraction-guided-step p { color: #938a98; font-size: 13px; line-height: 1.8; margin: 0; }
+.refraction-observation { display: flex; gap: 15px; align-items: flex-start; padding: 20px; border-radius: 14px; }
+.refraction-observation > span { font-size: 24px; }
+.refraction-observation strong { color: #a77d5a; font-size: 15px; }
+.refraction-observation p { color: #98775f; font-size: 12px; line-height: 1.7; margin: 7px 0 0; }
+.refraction-simulation { display: grid; grid-template-columns: 285px 1fr; gap: 22px; align-items: start; margin-top: 25px; }
+.refraction-controls { padding: 22px; background: #fffdfb; border: 1px solid #eeeaf5; border-radius: 18px; }
+.refraction-controls h3 { margin: 5px 0 10px; }
+.refraction-controls > p { color: #817b8d; font-size: 13px; line-height: 1.6; }
+.refraction-select-group { margin-top: 18px; display: grid; gap: 7px; }
+.refraction-select-group label, .refraction-control-group label { color: #555064; font-size: 12px; font-weight: 700; }
+.refraction-select-group select {
+  width: 100%; border: 1px solid #e9e2ed; border-radius: 9px; background: white; color: #51465c;
+  padding: 11px; font: inherit; font-size: 13px;
+}
+.refraction-select-group small { color: #938a98; font-size: 11px; }
+.refraction-control-group { margin-top: 25px; }
+.refraction-control-group label { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.refraction-control-group label strong { color: #7956d8; font-size: 19px; }
+.refraction-control-group input { width: 100%; margin-top: 18px; accent-color: #7956d8; cursor: pointer; }
+.refraction-range-labels { display: flex; justify-content: space-between; color: #9992a4; font-size: 11px; }
+.refraction-reading { background: #f0eaff; padding: 18px; border-radius: 14px; margin-top: 25px; }
+.refraction-reading span { display: block; color: #6f6091; font-size: 11px; margin-top: 10px; }
+.refraction-reading strong { display: block; color: #7956d8; font-size: 23px; margin: 5px 0; }
+.refraction-reading .refraction-equation-small { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.refraction-law-status { margin-top: 14px; padding: 10px; background: #e6f7eb; border-radius: 9px; color: #31965b; font-size: 11px; font-weight: 800; }
+.refraction-law-status.tir { background: #fff0e3; color: #c46b37; }
+.refraction-visual { min-width: 0; background: #fffdfb; border: 1px solid #eeeaf5; border-radius: 18px; padding: 15px; }
+.refraction-medium-labels { display: flex; justify-content: space-around; gap: 8px; color: #817789; font-size: 10px; font-weight: 800; letter-spacing: .6px; padding: 8px 0 12px; }
+.refraction-svg { width: 100%; height: auto; display: block; }
+.refraction-svg-label { font-size: 12px; font-weight: 800; fill: #817789; letter-spacing: 1px; }
+.refraction-svg-caption { font-size: 12px; font-weight: 700; fill: #7956d8; }
+.refraction-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; color: #817789; font-size: 11px; padding: 15px 0 5px; }
+.refraction-legend span { display: flex; align-items: center; gap: 7px; }
+.refraction-legend i { width: 9px; height: 9px; border-radius: 50%; }
+.incident-dot { background: #ed914f; } .refracted-dot { background: #7956d8; } .normal-dot { background: #a5a0b0; }
+.refraction-observation-controls { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; margin-top: 25px; }
+.refraction-observation-controls h3 { font-size: 17px; margin: 0; }
+.refraction-observation-controls p { font-size: 12px; color: #938a98; margin-top: 5px; }
+.refraction-observation-controls .refraction-primary { margin-top: 0; }
+.refraction-critical-note { margin-top: 14px; padding: 13px 16px; background: #f0eaff; color: #6f6091; border-radius: 10px; font-size: 12px; }
+.refraction-results-card, .refraction-quiz-card { background: white; border: 1px solid #eee8ef; border-radius: 18px; padding: 25px; margin-top: 25px; }
+.refraction-results-card h3 { margin-bottom: 20px; }
+.refraction-table-wrapper { overflow-x: auto; }
+.refraction-table { width: 100%; border-collapse: collapse; text-align: center; }
+.refraction-table th { background: #fff4e9; color: #a77d5a; padding: 15px 10px; font-size: 12px; }
+.refraction-table td { padding: 16px 10px; color: #51465c; font-size: 12px; font-weight: 700; border-bottom: 1px solid #f0eaf0; }
+.refraction-empty { color: #938a98 !important; line-height: 1.6; }
+.refraction-conclusion { background: #fff4e9; padding: 18px; border-radius: 12px; margin-top: 22px; }
+.refraction-conclusion strong { color: #a77d5a; }
+.refraction-conclusion p { color: #98775f; font-size: 12px; line-height: 1.8; margin-top: 8px; }
+.refraction-quiz-heading { margin-bottom: 20px; }
+.refraction-quiz-heading h3 { font-size: 21px; margin: 10px 0; }
+.refraction-quiz-heading p { color: #938a98; font-size: 13px; }
+.refraction-question { padding: 22px 0; border-top: 1px solid #f0eaf0; }
+.refraction-question h4 { color: #393044; font-size: 14px; margin-bottom: 16px; line-height: 1.6; }
+.refraction-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.refraction-option {
+  display: flex; align-items: center; gap: 12px; text-align: left; padding: 13px;
+  background: #faf9fb; border: 1px solid #eee8ef; border-radius: 10px; color: #817789;
+  font-size: 12px; cursor: pointer; transition: .2s;
+}
+.refraction-option:hover:not(:disabled) { border-color: #d1b6e5; background: #f8f2fc; }
+.refraction-option.selected { border-color: #a77bc8; background: #f6effb; color: #8053a5; }
+.refraction-option.correct { border-color: #65bd83; background: #eaf8ef; color: #27834a; }
+.refraction-option > span { min-width: 25px; height: 25px; display: grid; place-items: center; border-radius: 7px; background: white; font-weight: 800; }
+.refraction-option:disabled { cursor: default; }
+.refraction-quiz-result { text-align: center; background: #f8f5fb; padding: 30px 20px; border-radius: 15px; margin-top: 20px; }
+.refraction-quiz-result > span { font-size: 40px; }
+.refraction-quiz-result h3 { margin: 12px 0; }
+.refraction-quiz-result > strong { display: block; font-size: 38px; color: #e58b51; margin: 12px 0; }
+.refraction-quiz-result p { color: #938a98; font-size: 13px; }
+.refraction-bottom-navigation {
+  margin-top: 45px; padding-top: 20px; border-top: 1px solid #f0eaf0;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.refraction-bottom-navigation button { background: white; border: 1px solid #eee8ef; padding: 12px 18px; border-radius: 9px; cursor: pointer; color: #817789; font-weight: 700; }
+.refraction-bottom-navigation button:disabled { opacity: .35; cursor: not-allowed; }
+.refraction-bottom-navigation span { font-size: 10px; color: #aaa1ad; font-weight: 800; letter-spacing: 1px; }
+@keyframes refractionAppear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes refractionFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@media (max-width: 900px) {
+  .refraction-stages { grid-template-columns: repeat(3, 1fr); }
+  .refraction-equipment-grid { grid-template-columns: repeat(2, 1fr); }
+  .refraction-intro-card { grid-template-columns: 1fr; }
+  .refraction-intro-art { min-height: 200px; }
+  .refraction-simulation { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .refraction-nav { padding: 0 5%; }
+  .refraction-breadcrumb { display: none; }
+  .refraction-main { padding: 30px 5%; }
+  .refraction-heading h1 { font-size: 34px; }
+  .refraction-stages { grid-template-columns: repeat(2, 1fr); }
+  .refraction-equipment-grid, .refraction-options { grid-template-columns: 1fr; }
+  .refraction-intro-text, .refraction-section { padding: 22px; }
+  .refraction-intro-card { padding: 0; }
+  .refraction-definitions { flex-wrap: wrap; }
+  .refraction-bottom-navigation span { font-size: 9px; }
+  .refraction-medium-labels { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .refraction-page *, .refraction-page *::before, .refraction-page *::after { animation: none !important; transition: none !important; }
+}

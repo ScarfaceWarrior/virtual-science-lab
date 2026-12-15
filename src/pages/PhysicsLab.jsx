@@ -44,7 +44,7 @@ const experiments = [
     duration: '12 min',
     topic: 'MOTION',
     color: 'pendulum',
-    status: 'Coming next'
+    status: 'Ready to explore'
   },
   {
     id: '05',
@@ -55,7 +55,7 @@ const experiments = [
     duration: '15 min',
     topic: 'LIGHT & OPTICS',
     color: 'lenses',
-    status: 'Coming next'
+    status: 'Ready to explore'
   },
   {
     id: '06',
@@ -66,7 +66,7 @@ const experiments = [
     duration: '15 min',
     topic: 'ELECTRICITY',
     color: 'circuits',
-    status: 'Coming next'
+    status: 'Ready to explore'
   }
 ]
 
@@ -152,6 +152,12 @@ function PhysicsLab() {
                 onClick={() => navigate('/circuit-lab')}
               >
                 Open Circuit Laboratory <span>→</span>
+              </button>
+              <button
+                className="optics-lab-launch"
+                onClick={() => navigate('/optics-lab')}
+              >
+                Explore Optics Lab <span>↗</span>
               </button>
             </div>
 
@@ -276,20 +282,31 @@ function PhysicsLab() {
                   </div>
 
 
-                  <button
-                    className="experiment-button"
-                    disabled={experiment.id !== '01'}
-                    onClick={() => navigate('/physics/ohms-law')}
-                  >
-
-                    {experiment.id === '01'
-                      ? 'Start Experiment'
-                      : 'Coming Soon'
-                    }
-
-                    <span>→</span>
-
-                  </button>
+<button
+  className="experiment-button"
+  disabled={!['01', '02', '03', '04', '05', '06'].includes(experiment.id)}
+  onClick={() => {
+    if (experiment.id === '01') {
+      navigate('/physics/ohms-law')
+    } else if (experiment.id === '02') {
+      navigate('/physics/reflection')
+    } else if (experiment.id === '03') {
+      navigate('/physics/refraction')
+    } else if (experiment.id === '04') {
+      navigate('/physics/simple-pendulum')
+    } else if (experiment.id === '05') {
+      navigate('/physics/lenses')
+    } else if (experiment.id === '06') {
+      navigate('/physics/series-parallel')
+    }
+  }}
+>
+  {['01', '02', '03', '04', '05', '06'].includes(experiment.id)
+    ? 'Start Experiment'
+    : 'Coming Soon'
+  }
+  <span>→</span>
+</button>
 
                 </div>
 

@@ -631,3 +631,9 @@
 .circuit-lab-launch span {
   font-size: 18px;
 }
+
+/* OPTICS LAB LAUNCH BUTTON */
+.physics-hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.optics-lab-launch { display:inline-flex; align-items:center; gap:14px; padding:14px 22px; border:1px solid #f2b38e; border-radius:12px; background:#fff8f2; color:#bd653b; font-size:14px; font-weight:700; cursor:pointer; transition:.2s ease; }
+.optics-lab-launch:hover { background:#ffeadb; transform:translateY(-2px); }
+.optics-lab-launch span { font-size:18px; }

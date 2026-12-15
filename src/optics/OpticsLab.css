@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
+.optics-app{min-height:100vh;background:#f7f8fc;color:#25243a;font-family:'DM Sans',Arial,sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
+.optics-app *{box-sizing:border-box}
+.optics-topbar{min-height:76px;background:#fff;border-bottom:1px solid #eceef4;display:flex;align-items:center;gap:20px;padding:10px 22px;box-shadow:0 4px 18px #28304a08;z-index:2}
+.optics-back{border:0;background:#fff5ed;color:#c8784d;border-radius:11px;padding:10px 14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.optics-brand{display:flex;align-items:center;gap:10px;min-width:180px}.optics-brand-mark{width:36px;height:36px;border-radius:11px;background:#f2eaff;color:#7954d9;display:grid;place-items:center;font-size:22px}.optics-brand strong{display:block;font:800 13px Manrope,sans-serif;letter-spacing:1.2px}.optics-brand small{display:block;color:#9995a8;font-size:10px;margin-top:3px}
+.optics-mode-tabs{display:flex;gap:4px;background:#f5f4f9;border-radius:12px;padding:4px;margin:auto}.optics-mode-tabs button{border:0;background:transparent;color:#77758a;padding:10px 16px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer}.optics-mode-tabs button.active{background:white;color:#6749c8;box-shadow:0 3px 10px #25203a12}
+.optics-actions{display:flex;gap:6px}.optics-actions button{border:1px solid #eceaf2;background:white;color:#68657b;border-radius:9px;padding:9px 11px;cursor:pointer;font-weight:700}.optics-actions button:disabled{opacity:.35;cursor:not-allowed}.optics-actions .help-button{background:#29264f;color:white;border-color:#29264f}
+.optics-workspace{display:grid;grid-template-columns:225px minmax(400px,1fr) 285px;gap:13px;padding:13px 15px;align-items:stretch;flex:1;min-height:0}
+.optics-palette,.optics-properties{background:white;border:1px solid #eceef4;border-radius:14px;box-shadow:0 5px 20px #26304a06;padding:16px 14px;min-width:0;overflow:auto}
+.panel-heading{padding:2px 2px 14px;border-bottom:1px solid #eff0f5;margin-bottom:16px}.panel-heading span{display:block;font:800 10px Manrope,sans-serif;letter-spacing:1.1px;color:#46435e}.panel-heading small{display:block;font-size:9px;letter-spacing:.8px;color:#aaa7b7;margin-top:5px}
+.palette-section h3,.palette-tools h3{font-size:9px;letter-spacing:1px;color:#a19daf;margin:0 0 10px;font-weight:800}.palette-item{width:100%;display:flex;align-items:center;gap:9px;padding:11px 9px;border:1px solid #eff0f5;background:white;border-radius:10px;margin-bottom:8px;text-align:left;color:#514e66;font-size:11px;font-weight:700;cursor:pointer}.palette-item:hover,.palette-item.selected{border-color:#cfc3f4;background:#faf8ff}.palette-item b{margin-left:auto;color:#a49abf}.palette-icon{width:30px;height:30px;border-radius:9px;background:#f3efff;color:#7958d7;display:grid;place-items:center;font-size:17px}
+.palette-note{margin:16px 0;padding:11px;background:#fff7ed;border:1px solid #ffebd6;border-radius:10px;display:flex;gap:8px;color:#b8794e}.palette-note p{font-size:10px;line-height:1.6;margin:0;color:#98795f}.palette-tools{border-top:1px solid #eff0f5;padding-top:14px;margin-top:12px}.palette-tools label{display:flex;align-items:center;gap:8px;font-size:11px;color:#69677b;margin:11px 0;cursor:pointer}.palette-tools input{accent-color:#7958d7}
+.optics-stage-wrap{display:flex;flex-direction:column;min-width:0;gap:8px}.bench-toolbar{min-height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 5px;color:#67647b;font-size:10px;font-weight:800;letter-spacing:.7px}.bench-toolbar>div{display:flex;align-items:center;gap:8px}.bench-toolbar small{font-size:9px;color:#aaa6b7}.bench-toolbar button{background:white;border:1px solid #e9eaf1;border-radius:8px;padding:7px 10px;color:#77748a;font-size:10px;font-weight:700;cursor:pointer}.live-dot{width:7px;height:7px;background:#55bd91;border-radius:50%;box-shadow:0 0 0 4px #55bd911c}
+.optics-bench{width:100%;min-width:0;background:white;border:1px solid #e9ebf2;border-radius:14px;overflow:hidden;box-shadow:0 5px 20px #26304a06;aspect-ratio:1000/620}.optics-bench svg{display:block;width:100%;height:100%}
+.opt-axis{stroke:#8993a5;stroke-width:1.5;stroke-dasharray:7 6}.svg-kicker{font:800 9px 'DM Sans';letter-spacing:1px;fill:#9ba3b2}.svg-label{font:700 10px 'DM Sans';fill:#6c6980}.svg-caption{font:800 9px 'DM Sans';letter-spacing:.8px;fill:#a5a8b4}.plane-mirror{fill:#d4dce8;stroke:#65748d;stroke-width:2}.mirror-hatch{fill:none;stroke:#65748d;stroke-width:2}.spherical-mirror{fill:none;stroke:#526782;stroke-width:10;stroke-linecap:round}.centre-guide{stroke:#b4bdcc;stroke-width:1;stroke-dasharray:4 5}.focus-dot{fill:#7659ca;stroke:white;stroke-width:1.5}.normal-guide{stroke:#a0aabd;stroke-width:1.4;stroke-dasharray:6 5}.ray-hit{fill:#f08b4f;stroke:white;stroke-width:2}.interface-line{stroke:#83a9d4;stroke-width:3}.medium-label{font:800 12px 'DM Sans';fill:#6e8cae}.measure-text{font:800 12px 'DM Sans';fill:#6a59bd}.warning-box{fill:#fff5e8;stroke:#f4d4a8}.warning-heading{font:800 11px 'DM Sans';fill:#b77731}.warning-copy{font:10px 'DM Sans';fill:#9e835f}
+.lens-glass{fill:url(#lensFill);stroke:#7698d2;stroke-width:3}.focus-labels text{font:700 10px 'DM Sans';fill:#7163b3}.object-line{stroke:#ed8b4c;stroke-width:4;stroke-linecap:round}.object-head{fill:none;stroke:#ed8b4c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.image-line{stroke:#5968c8;stroke-width:4;stroke-linecap:round}.image-head{fill:none;stroke:#5968c8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.lens-ray{stroke:#ed8b4c;stroke-width:2.4;fill:none}.lens-ray.secondary{stroke:#6b78ca;stroke-dasharray:7 5}.virtual-ray{stroke:#6b78ca;stroke-width:2;stroke-dasharray:5 6}
+.bench-status{display:flex;justify-content:space-between;gap:10px;padding:0 4px;color:#a5a2b0;font-size:9px}.bench-status span:first-child{color:#5cae8c;font-weight:800;letter-spacing:.5px}.bench-status span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.property-card,.readout-card{border:1px solid #eff0f5;border-radius:11px;padding:12px;margin-bottom:11px}.property-card h3,.readout-card h3,.measurement-title h3{font:800 10px Manrope,sans-serif;letter-spacing:.7px;color:#4d4964;margin:0 0 13px}.property-card label{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#777489;font-size:10px;font-weight:600;margin:12px 0 7px}.property-card label strong{color:#6d55c5;font-size:10px;text-align:right}.property-card input[type=range]{width:100%;accent-color:#7658d2;cursor:pointer}.property-card select{width:100%;padding:9px;border:1px solid #e9e8f0;border-radius:8px;background:#fbfbfd;color:#5f5c72;font-size:11px;outline:none}
+.readout-card{background:#faf9ff}.readout-card h3{color:#8272b6}.readout-card>div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #eeecf5;font-size:10px}.readout-card>div span{color:#858196}.readout-card>div b{color:#4f4b68;text-align:right;font-size:10px}.readout-card b.good{color:#329b76}.readout-card b.warning{color:#d18b3f}
+.record-button{width:100%;border:0;border-radius:9px;padding:12px;background:#6d54ce;color:white;font-size:11px;font-weight:800;cursor:pointer}.measurement-panel{margin-top:14px;border-top:1px solid #eff0f5;padding-top:13px}.measurement-title{display:flex;align-items:center;justify-content:space-between}.measurement-title h3{margin:0}.measurement-title button{border:0;background:#f2efff;color:#7259c7;border-radius:7px;padding:6px 8px;font-size:9px;font-weight:800;cursor:pointer}.measurement-title button:disabled{opacity:.35;cursor:not-allowed}.measurement-panel>p{font-size:10px;color:#aaa6b5;text-align:center;padding:12px 0}.measurement-row{display:grid;grid-template-columns:1fr auto;gap:4px;padding:8px 0;border-bottom:1px solid #f1f0f5}.measurement-row span{font-size:9px;color:#9894a6}.measurement-row b{font-size:10px;color:#55516c}.measurement-row small{grid-column:1/-1;font-size:9px;color:#6e9d87}
+.optics-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 20px 14px;color:#aaa6b5;font-size:9px;letter-spacing:.7px}
+.optics-modal-backdrop{position:fixed;inset:0;background:#1f203c70;display:grid;place-items:center;padding:18px;z-index:20}.optics-help-modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:white;border-radius:17px;padding:28px;box-shadow:0 25px 80px #11152b35;position:relative}.modal-close{position:absolute;right:16px;top:12px;border:0;background:#f3f1f8;border-radius:50%;width:30px;height:30px;font-size:20px;color:#716c84;cursor:pointer}.modal-kicker{font-size:9px;font-weight:800;letter-spacing:1.4px;color:#8b73d2}.optics-help-modal h2{font:800 22px Manrope,sans-serif;color:#292644;margin:10px 0 17px}.optics-help-modal p{font-size:12px;line-height:1.75;color:#777387}.help-tip{background:#f5f1ff;border-radius:10px;padding:12px;color:#6b59aa;font-size:11px;margin:16px 0}.modal-done{border:0;background:#6d54ce;color:white;border-radius:9px;padding:10px 22px;font-weight:800;cursor:pointer}
+@media(max-width:1180px){.optics-workspace{grid-template-columns:195px minmax(320px,1fr) 255px;gap:9px;padding:10px}.optics-topbar{gap:10px;padding:10px}.optics-brand{min-width:145px}.optics-mode-tabs button{padding:9px 11px}}
+@media(max-width:900px){.optics-topbar{flex-wrap:wrap}.optics-brand{order:1}.optics-back{order:0}.optics-actions{order:2;margin-left:auto}.optics-mode-tabs{order:3;width:100%;justify-content:center}.optics-workspace{grid-template-columns:1fr}.optics-palette,.optics-properties{overflow:visible}.optics-bench{max-height:65vh}.optics-palette{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panel-heading{grid-column:1/-1;margin:0}.palette-note,.palette-tools{margin:0}.optics-properties{display:grid;grid-template-columns:1fr 1fr;gap:10px}.optics-properties .panel-heading,.record-button,.measurement-panel{grid-column:1/-1}}
+@media(max-width:560px){.optics-brand{min-width:0}.optics-brand small{display:none}.optics-back span,.optics-actions span{display:none}.optics-workspace{padding:8px}.optics-palette,.optics-properties{display:block}.optics-palette>*{margin-bottom:10px}.optics-properties>*{margin-bottom:10px}.bench-status{font-size:8px}.bench-toolbar{font-size:9px}.optics-footer{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.optics-app *{transition:none!important;animation:none!important}}
+
+
+/* Stable viewport layout: the bench owns the available middle space. */
+html, body, #root { min-height: 100%; }
+.optics-app {
+  width: 100%;
+  height: 100dvh;
+  min-height: 540px;
+  overflow: hidden;
+}
+.optics-topbar { flex: 0 0 auto; min-width: 0; }
+.optics-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+}
+.optics-stage-wrap {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 36px minmax(0, 1fr) 18px;
+}
+.optics-bench {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.optics-bench svg { width: 100%; height: 100%; display: block; }
+.optics-palette, .optics-properties {
+  min-height: 0;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.bench-status { min-width: 0; }
+.bench-status span { min-width: 0; }
+.optics-footer { flex: 0 0 auto; }
+.optics-bench svg text { user-select: none; pointer-events: none; }
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  .optics-workspace {
+    grid-template-columns: minmax(170px, 205px) minmax(240px, 1fr) minmax(220px, 260px);
+    gap: 9px;
+    padding: 10px;
+  }
+  .optics-topbar { gap: 9px; padding-inline: 12px; }
+  .optics-brand { min-width: 130px; }
+  .optics-mode-tabs button { padding-inline: 9px; }
+}
+@media (max-width: 900px) {
+  .optics-app { height: auto; min-height: 100dvh; overflow: visible; }
+  .optics-workspace {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    min-height: auto;
+  }
+  .optics-stage-wrap { display: flex; overflow: visible; min-height: 0; }
+  .optics-bench { height: auto; aspect-ratio: 1000 / 620; min-height: 260px; }
+  .optics-palette, .optics-properties { max-height: none; overflow: visible; }
+  .optics-palette { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .optics-palette .panel-heading { grid-column: 1 / -1; }
+  .optics-properties { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .optics-properties .panel-heading, .optics-properties .record-button,
+  .optics-properties .measurement-panel { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .optics-topbar { gap: 8px; padding: 9px; }
+  .optics-brand { min-width: 0; }
+  .optics-brand small { display: none; }
+  .optics-back span, .optics-actions span { display: none; }
+  .optics-mode-tabs { order: 3; width: 100%; justify-content: center; }
+  .optics-workspace { padding: 8px; gap: 9px; }
+  .optics-palette, .optics-properties { display: block; }
+  .optics-palette > *, .optics-properties > * { margin-bottom: 10px; }
+  .bench-status { font-size: 8px; }
+  .bench-toolbar { font-size: 9px; }
+  .optics-footer { font-size: 8px; padding-inline: 10px; }
+}
+@media (max-height: 700px) and (min-width: 901px) {
+  .optics-topbar { min-height: 60px; padding-block: 6px; }
+  .optics-workspace { padding-block: 7px; }
+  .optics-footer { padding-block: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .optics-app *, .optics-app *::before, .optics-app *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
