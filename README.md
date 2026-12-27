@@ -128,7 +128,7 @@ VirtuLab aims to support accessible and interactive science education by providi
 
 ## 👨‍💻 Developed By
 
-**Gayan K B**
+**VIRTULABWORKSPACE**
 
 Department of Computer Science and Engineering  
 Vemana Institute of Technology
